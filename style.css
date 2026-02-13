@@ -1,0 +1,510 @@
+/* ================================
+   CSS Reset & Base Styles
+   ================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #1a237e;
+    --primary-light: #534bae;
+    --secondary: #c62828;
+    --secondary-light: #ff5f52;
+    --bg-dark: #0d1117;
+    --bg-darker: #010409;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --gradient-primary: linear-gradient(135deg, #1a237e 0%, #4a148c 100%);
+    --gradient-secondary: linear-gradient(135deg, #c62828 0%, #e65100 100%);
+    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove tap highlight on mobile */
+@media (max-width: 768px) {
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* ================================
+   Hero Section
+   ================================ */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2rem;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    z-index: 0;
+}
+
+.hero-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    animation: heroFadeIn 1s ease-out;
+}
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 60px rgba(255, 255, 255, 0.3);
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-7px); }
+}
+
+.scroll-text {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-right: 2px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+    transform: rotate(45deg);
+}
+
+/* ================================
+   Main Content
+   ================================ */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+/* ================================
+   Fact Cards
+   ================================ */
+.fact-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    margin-bottom: 4rem;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+    will-change: transform, opacity;
+}
+
+/* Even/odd card layouts for variety */
+.fact-card:nth-child(even) {
+    background: var(--card-bg);
+    border-color: rgba(198, 40, 40, 0.2);
+}
+
+/* Animation States */
+.fact-card[data-animate] {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: var(--transition-smooth);
+}
+
+.fact-card.animate-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Fact Image Wrapper */
+.fact-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    aspect-ratio: 16 / 9;
+}
+
+.fact-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+    will-change: transform;
+}
+
+.fact-card:hover .fact-image {
+    transform: scale(1.05);
+}
+
+/* Image loading state */
+.fact-image[loading] {
+    opacity: 0;
+}
+
+.fact-image.loaded {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Fact Content */
+.fact-content {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.fact-number {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    background: var(--gradient-secondary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+    opacity: 0.3;
+}
+
+.fact-card:nth-child(even) .fact-number {
+    background: var(--gradient-primary);
+}
+
+.fact-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.fact-description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ================================
+   Footer
+   ================================ */
+.footer {
+    padding: 4rem 1.5rem;
+    text-align: center;
+    border-top: 1px solid var(--card-border);
+    background: var(--bg-darker);
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer-text {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.footer-copyright {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* ================================
+   Responsive Design - Tablet
+   ================================ */
+@media (min-width: 768px) {
+    .main-content {
+        padding: 6rem 3rem;
+    }
+
+    .fact-card {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+    }
+
+    /* Alternate layout for even cards */
+    .fact-card:nth-child(even) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fact-card:nth-child(even) .fact-image-wrapper {
+        order: 1;
+    }
+
+    .fact-card:nth-child(even) .fact-content {
+        order: 2;
+    }
+
+    .fact-content {
+        padding: 4rem;
+    }
+
+    .fact-number {
+        font-size: 5rem;
+    }
+
+    .hero {
+        padding: 4rem;
+    }
+}
+
+/* ================================
+   Responsive Design - Desktop
+   ================================ */
+@media (min-width: 1024px) {
+    .main-content {
+        padding: 8rem 4rem;
+    }
+
+    .fact-card {
+        margin-bottom: 6rem;
+    }
+
+    .fact-content {
+        padding: 5rem;
+    }
+
+    .fact-image-wrapper {
+        min-height: 400px;
+    }
+
+    /* Parallax effect on desktop */
+    .fact-image-wrapper {
+        transform: translateZ(0);
+    }
+
+    .fact-image {
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
+
+/* ================================
+   Responsive Design - Large Desktop
+   ================================ */
+@media (min-width: 1200px) {
+    .main-content {
+        padding: 10rem 6rem;
+    }
+
+    .fact-content {
+        padding: 6rem;
+    }
+
+    .fact-description {
+        font-size: 1.25rem;
+    }
+}
+
+/* ================================
+   Mobile Optimization
+   ================================ */
+@media (max-width: 767px) {
+    html {
+        font-size: 16px;
+    }
+
+    .hero-title {
+        line-height: 1.15;
+    }
+
+    .fact-image-wrapper {
+        min-height: 250px;
+    }
+
+    .fact-content {
+        padding: 2rem;
+    }
+
+    .fact-number {
+        font-size: 3rem;
+    }
+
+    .fact-description {
+        font-size: 1rem;
+    }
+
+    /* Touch-friendly spacing */
+    .fact-card {
+        margin-bottom: 3rem;
+        border-radius: 1rem;
+    }
+
+    .main-content {
+        padding: 3rem 1rem;
+    }
+
+    .footer {
+        padding: 3rem 1rem;
+    }
+}
+
+/* ================================
+   Performance Optimizations
+   ================================ */
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .fact-card[data-animate] {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .hero-background::before,
+    .scroll-indicator {
+        display: none;
+    }
+
+    .hero {
+        min-height: auto;
+        background: var(--bg-dark);
+    }
+
+    .fact-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* ================================
+   Utility Classes
+   ================================ */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--secondary-light);
+    outline-offset: 2px;
+}
+
+/* Loading Animation */
+.loading-skeleton {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
