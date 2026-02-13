@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Узнайте 5 удивительных фактов о России — самой большой стране мира">
+    <title>Россия — Загадки Великой Страны</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Progress indicator line -->
+    <div class="progress-line" id="progressLine"></div>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Россия</h1>
+            <p class="hero-subtitle">5 удивительных фактов о самой большой стране мира</p>
+            <div class="scroll-indicator">
+                <span>Прокрутите вниз</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </div>
+        <div class="hero-background"></div>
+    </header>
+
+    <!-- Main Content with 5 Facts -->
+    <main>
+        <!-- Fact 1: Size -->
+        <section class="fact-section fact-1" data-parallax="0.5">
+            <div class="fact-image-container">
+                <img src="https://images.unsplash.com/photo-1513326738677-b964603b136d?w=800&q=80"
+                     alt="Русские просторы с золотыми куполами церквей"
+                     class="fact-image"
+                     loading="lazy">
+                <div class="fact-number">01</div>
+            </div>
+            <div class="fact-content fade-in">
+                <h2 class="fact-title">Самая большая страна мира</h2>
+                <p class="fact-text">
+                    Россия занимает территорию более 17 миллионов квадратных километров — это больше поверхности Плутона.
+                    В стране простираются 11 часовых поясов, и когда в Калининграде наступает вечер,
+                    на Камчатке только начинается новый день.
+                </p>
+            </div>
+        </section>
+
+        <!-- Fact 2: Trans-Siberian Railway -->
+        <section class="fact-section fact-2" data-parallax="0.3">
+            <div class="fact-content fade-in">
+                <h2 class="fact-title">Транссибирская магистраль</h2>
+                <p class="fact-text">
+                    Это самая длинная железная дорога в мире, соединяющая Москву с Владивостоком.
+                    Поезд преодолевает 9288 километров за 7 дней, проезжая через 8 часовых поясов,
+                    89 городов и пересекая 16 крупных рек, включая великую Волгу.
+                </p>
+            </div>
+            <div class="fact-image-container">
+                <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=800&q=80"
+                     alt="Железная дорога среди сибирских гор"
+                     class="fact-image"
+                     loading="lazy">
+                <div class="fact-number">02</div>
+            </div>
+        </section>
+
+        <!-- Fact 3: Lake Baikal -->
+        <section class="fact-section fact-3" data-parallax="0.4">
+            <div class="fact-image-container">
+                <img src="https://images.unsplash.com/photo-1592425980722-0262878373fa?w=800&q=80"
+                     alt="Озеро Байкал зимой"
+                     class="fact-image"
+                     loading="lazy">
+                <div class="fact-number">03</div>
+            </div>
+            <div class="fact-content fade-in">
+                <h2 class="fact-title">Озеро Байкал</h2>
+                <p class="fact-text">
+                    Байкал — самое глубокое озеро на Земле и древнейшее, возрастом 25 миллионов лет.
+                    В нём содержится 20% всей пресной воды планеты, причём вода настолько чиста,
+                    что можно увидеть дно на глубине до 40 метров.
+                </p>
+            </div>
+        </section>
+
+        <!-- Fact 4: Space Exploration -->
+        <section class="fact-section fact-4" data-parallax="0.35">
+            <div class="fact-content fade-in">
+                <h2 class="fact-title">Пионер космоса</h2>
+                <p class="fact-text">
+                    Россия первой отправила человека в космос — 12 апреля 1961 года Юрий Гагарин совершил
+                    первый в истории полёт вокруг Земли. За год до этого Советский Союз запустил Спутник-1,
+                    первый искусственный спутник нашей планеты.
+                </p>
+            </div>
+            <div class="fact-image-container">
+                <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80"
+                     alt="Звёзды и космос"
+                     class="fact-image"
+                     loading="lazy">
+                <div class="fact-number">04</div>
+            </div>
+        </section>
+
+        <!-- Fact 5: Matryoshka / Cultural Heritage -->
+        <section class="fact-section fact-5" data-parallax="0.45">
+            <div class="fact-image-container">
+                <img src="https://images.unsplash.com/photo-1556610761-fe519605d8b1?w=800&q=80"
+                     alt="Российские матрёшки традиционного ремесла"
+                     class="fact-image"
+                     loading="lazy">
+                <div class="fact-number">05</div>
+            </div>
+            <div class="fact-content fade-in">
+                <h2 class="fact-title">Культурное наследие</h2>
+                <p class="fact-text">
+                    Матрёшка — один из самых известных символов России, представляющий собой набор
+                    деревянных кукол, вложенных одна в другую. Но культура России богаче: от
+                    классической литературы Толстого и Достоевского до балета Большого театра.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">Создано с любовью к России</p>
+            <p class="footer-subtext">© <span id="year"></span> Все права защищены</p>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop" aria-label="Вернуться наверх">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
